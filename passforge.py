@@ -1,14 +1,10 @@
 #!/usr/bin/env python3
-"""PassForge — secure password generator with strength analysis."""
 
 import argparse
 import math
 import os
 import string
 import sys
-
-
-# ── Terminal colors ──────────────────────────────────────────────────
 
 class C:
     RED     = "\033[91m"
@@ -33,10 +29,6 @@ BANNER = f"""
 {C.DIM}  Secure Password Generator v1.0                      {C.GRAY}by mainstarkov{C.RESET}
 {C.GRAY}  ────────────────────────────────────────────────────────────────────{C.RESET}
 """
-
-
-# ── Password generation ─────────────────────────────────────────────
-
 def generate_password(length: int, upper: bool, lower: bool, digits: bool,
                       symbols: bool, exclude: str) -> str:
     charset = ""
@@ -57,10 +49,6 @@ def generate_password(length: int, upper: bool, lower: bool, digits: bool,
         sys.exit(1)
 
     return "".join(charset[b % len(charset)] for b in os.urandom(length))
-
-
-# ── Strength analysis ───────────────────────────────────────────────
-
 def analyze_strength(password: str) -> dict:
     length = len(password)
     has_lower = any(c in string.ascii_lowercase for c in password)
@@ -140,10 +128,6 @@ def crack_time(combinations: int) -> str:
     else:
         exp = int(math.log10(seconds / 31536000))
         return f"~10^{exp} years"
-
-
-# ── Display ──────────────────────────────────────────────────────────
-
 def display_password(password: str, analysis: dict):
     a = analysis
 
@@ -173,10 +157,6 @@ def display_password(password: str, analysis: dict):
         types.append(f"{C.GREEN}!@#{C.RESET}")
     print("  ".join(types))
     print()
-
-
-# ── Entry point ──────────────────────────────────────────────────────
-
 def main():
     parser = argparse.ArgumentParser(prog="passforge", description="Secure password generator")
     parser.add_argument("-l", "--length", type=int, default=16, help="password length (default: 16)")
