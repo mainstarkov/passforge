@@ -52,3 +52,13 @@ python3 passforge.py --analyze "MyP@ssw0rd123"
 
 ## Лицензия
 MIT
+
+## Демо и адрес запуска
+
+[Открыть GitHub Pages](https://mainstarkov.github.io/passforge/).
+
+Терминальная утилита, HTTP-порт не требуется.
+
+```sh
+python3 passforge.py -l 24
+```
