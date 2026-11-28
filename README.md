@@ -1,5 +1,7 @@
 # 🗝️ PassForge
 
+**[Попробовать демо](https://mainstarkov.github.io/portfolio/play/?project=passforge)**
+
 Терминальная утилита для генерации паролей и приблизительной оценки их стойкости.
 
 [Открыть демо](https://mainstarkov.github.io/passforge/)
